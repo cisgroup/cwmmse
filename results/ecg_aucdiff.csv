@@ -1,0 +1,5 @@
+label,comparison,frac,delta_separation,p,p_bh
+cwmmse_vs_mean_mmse,|AUC-0.5| CWMMSE - mean_mmse,0.3,0.1503,0.0,0.0
+cwmmse_vs_cluster_entropy,|AUC-0.5| CWMMSE - cluster_entropy,0.3,-0.0756,0.0,0.0
+cwmmse_vs_rao_q,|AUC-0.5| CWMMSE - rao_q,0.3,-0.078,0.0,0.0
+cwmmse_vs_diversity_x_mean,|AUC-0.5| CWMMSE - diversity_x_mean,0.3,0.0046,0.015,0.015

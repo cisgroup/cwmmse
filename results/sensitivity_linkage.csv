@@ -1,0 +1,10 @@
+label,system,linkage,cwmmse_a,cwmmse_b,holds
+drifters:ward,drifters,ward,2.8642,2.0786,True
+drifters:average,drifters,average,1.1511,0.3354,True
+drifters:complete,drifters,complete,2.555,1.5765,True
+ecg:ward,ecg,ward,3.0769,1.5132,True
+ecg:average,ecg,average,3.0059,0.6919,True
+ecg:complete,ecg,complete,3.0726,1.3317,True
+orbits:ward,orbits,ward,0.021,0.0,True
+orbits:average,orbits,average,0.018,0.0,True
+orbits:complete,orbits,complete,0.0204,0.0,True

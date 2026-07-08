@@ -1,0 +1,15 @@
+label,system,contrast,distance,cwmmse_a,cwmmse_b,p_sign,diff_lo,diff_hi
+drifters:Sargasso > Gulf Stream:raw,drifters,Sargasso > Gulf Stream,raw,2.7371,1.9968,0.999,0.3397,1.091
+drifters:Sargasso > Gulf Stream:scale,drifters,Sargasso > Gulf Stream,scale,2.7219,2.1092,0.996,0.1888,0.957
+ecg:healthy > infarction:raw,ecg,healthy > infarction,raw,2.9599,1.6511,1.0,0.5242,1.7544
+ecg:healthy > infarction:scale,ecg,healthy > infarction,scale,2.9904,2.2271,0.989,0.1453,1.1172
+orbits:debris > constellation:raw,orbits,debris > constellation,raw,0.0204,0.0,1.0,0.0192,0.0217
+orbits:debris > constellation:scale,orbits,debris > constellation,scale,0.0204,0.0,1.0,0.019,0.0218
+seismic:pre-event > wave train:raw,seismic,pre-event > wave train,raw,0.3115,0.0369,1.0,0.2623,0.2874
+seismic:pre-event > wave train:scale,seismic,pre-event > wave train,scale,0.3115,0.0359,1.0,0.2615,0.2893
+gnss:boundary > interior:raw,gnss,boundary > interior,raw,0.4191,0.0606,1.0,0.2742,0.4385
+gnss:boundary > interior:scale,gnss,boundary > interior,scale,0.9657,0.1154,1.0,0.666,1.0263
+starlight:eclipsing binary > Cepheid:raw,starlight,eclipsing binary > Cepheid,raw,0.0768,0.0443,1.0,0.0283,0.0368
+starlight:eclipsing binary > Cepheid:scale,starlight,eclipsing binary > Cepheid,scale,0.0769,0.0443,1.0,0.0279,0.0369
+gaitndd:ALS > control:raw,gaitndd,ALS > control,raw,0.2133,0.1483,1.0,0.0209,0.0874
+gaitndd:ALS > control:scale,gaitndd,ALS > control,scale,0.2137,0.1487,1.0,0.0208,0.0877

@@ -1,0 +1,35 @@
+label,system,domain,group,n,mean_mmse,tscsi_raw,cwmmse_raw,tscsi_scale,cwmmse_scale,cwmmse_shape
+chaos:Lorenz fixed point,chaos,chaos,Lorenz fixed point,100,0.0,0.0,0.0,0.0485,0.0,0.0
+chaos:Lorenz transition,chaos,chaos,Lorenz transition,100,0.0,0.0879,0.0,0.0879,0.0,0.0
+chaos:Lorenz chaotic,chaos,chaos,Lorenz chaotic,100,0.2062,1.0,0.9496,1.0,0.9496,0.9496
+chaos:Lorenz periodic,chaos,chaos,Lorenz periodic,100,0.1412,0.8695,0.5654,0.6977,0.4536,0.4536
+chaos:Rossler periodic,chaos,chaos,Rossler periodic,100,0.0255,0.2365,0.0278,0.3798,0.0447,0.0447
+chaos:Rossler quasi-periodic,chaos,chaos,Rossler quasi-periodic,100,0.0163,0.5418,0.0444,0.516,0.0422,0.0422
+chaos:Rossler chaotic,chaos,chaos,Rossler chaotic,100,0.027,0.9669,0.1205,0.8987,0.1122,0.1127
+turbulence:laminar,turbulence,fluids,laminar,25000,0.0769,0.4228,0.1498,0.4224,0.1495,0.1497
+turbulence:turbulent,turbulence,fluids,turbulent,25000,1.0272,0.4348,2.0545,0.4381,2.048,2.0677
+drifters:gulf_stream,drifters,ocean,gulf_stream,193,0.8657,0.4603,2.0786,0.494,2.1853,4.4278
+drifters:sargasso,drifters,ocean,sargasso,252,0.7561,0.6621,2.8642,0.6548,2.855,3.9596
+cyclones:NA,cyclones,atmosphere,NA,757,0.4072,0.5399,1.3479,0.5851,1.4628,2.4996
+cyclones:EP,cyclones,atmosphere,EP,1193,0.5967,0.5281,2.0867,0.5043,1.9464,4.0629
+cyclones:WP,cyclones,atmosphere,WP,1694,0.1995,0.5714,0.7896,0.5875,0.7984,1.4361
+ais:cargo/tanker,ais,maritime,cargo/tanker,163,0.3306,0.1543,0.2399,0.219,0.342,1.5463
+ais:fishing/towing,ais,maritime,fishing/towing,436,0.3765,0.2674,0.6097,0.248,0.572,2.0442
+ais:passenger,ais,maritime,passenger,394,0.357,0.2749,0.6204,0.2946,0.6641,1.9458
+orbits:Starlink,orbits,astronautics,Starlink,200,0.0,0.7395,0.0,0.7395,0.0,0.0
+orbits:Fengyun-1C debris,orbits,astronautics,Fengyun-1C debris,200,0.0054,0.7492,0.021,0.7609,0.0213,0.0206
+orbits:Cosmos-2251 debris,orbits,astronautics,Cosmos-2251 debris,200,0.0012,0.7475,0.0047,0.7523,0.0047,0.0049
+ecg:NORM,ecg,physiology,NORM,120,0.6651,0.9668,3.0769,0.9774,3.1103,3.1839
+ecg:MI,ecg,physiology,MI,120,0.7162,0.4986,1.5132,0.7188,2.3228,3.4289
+seismic:before (noise),seismic,geophysics,before (noise),18,0.118,1.0,0.3411,1.0,0.3411,0.3411
+seismic:during (waves),seismic,geophysics,during (waves),60,0.0265,0.5203,0.0336,0.5158,0.0348,0.1084
+seismic:after (coda),seismic,geophysics,after (coda),108,0.0146,0.705,0.0452,0.6657,0.0418,0.0683
+starlight:Cepheid,starlight,astronomy,Cepheid,250,0.0177,0.4819,0.048,0.4819,0.048,0.048
+starlight:Eclipsing binary,starlight,astronomy,Eclipsing binary,250,0.0201,0.7033,0.0805,0.7033,0.0805,0.0805
+starlight:RR Lyrae,starlight,astronomy,RR Lyrae,250,0.0247,0.5002,0.0687,0.5002,0.0687,0.0687
+gaitndd:control,gaitndd,gait,control,192,0.0407,0.7191,0.1539,0.7191,0.1539,0.1555
+gaitndd:ALS,gaitndd,gait,ALS,156,0.0533,0.8052,0.2219,0.8052,0.2219,0.2363
+gaitndd:Huntington,gaitndd,gait,Huntington,240,0.0482,0.8256,0.2212,0.8256,0.2212,0.2242
+gaitndd:Parkinson,gaitndd,gait,Parkinson,180,0.0433,0.8043,0.1806,0.8043,0.1806,0.1858
+gnss:plate interior,gnss,geodesy,plate interior,240,0.0352,0.3249,0.0602,0.5711,0.1298,0.1929
+gnss:plate boundary,gnss,geodesy,plate boundary,240,0.3172,0.2907,0.4165,0.5861,0.9746,1.7385

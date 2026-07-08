@@ -1,0 +1,21 @@
+# uv / Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.ipynb_checkpoints/
+.DS_Store
+
+# Large / re-downloadable raw data. The small FROZEN inputs and analysis caches under data/
+# ARE committed (data/cache, data/cyclones/ibtracs.*.csv slim, drifters, orbits, seismic,
+# starlight, gaitndd, gnss, physionet/ecg_segments.npz, turbulence/turbulence_sample.npz).
+# These paths are what scripts/fetch_*.py re-create and must not be committed:
+data/ais/ais_day.zip
+
+# Regenerable study/preview figures written into results/ (the canonical figures live in images/)
+results/*.png
+results/*.pdf
+
+# Figures are committed as PNG only; ignore any locally generated vector copies
+images/*.pdf

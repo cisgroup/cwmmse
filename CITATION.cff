@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite both the software (below) and the accompanying paper."
+title: "CWMMSE: Clustering-Weighted Multivariate Multiscale Sample Entropy"
+type: software
+version: 0.1.0
+date-released: "2026-07-09"
+license: MIT
+repository-code: "https://github.com/cisgroup/cwmmse"
+keywords:
+  - sample entropy
+  - multiscale entropy
+  - complexity
+  - trajectory ensembles
+  - clustering
+  - dynamical systems
+authors:
+  - family-names: Tian
+    given-names: Chenxiao
+    affiliation: "Princeton University"
+    orcid: "https://orcid.org/0000-0001-6468-8201"
+  - family-names: Hackl
+    given-names: Jürgen
+    email: hackl@princeton.edu
+    affiliation: "Princeton University"
+    orcid: "https://orcid.org/0000-0002-8849-5751"
+preferred-citation:
+  type: article
+  title: "Quantifying the complexity of trajectory ensembles with clustering-weighted multivariate multiscale sample entropy"
+  year: 2026
+  authors:
+    - family-names: Tian
+      given-names: Chenxiao
+    - family-names: Hackl
+      given-names: Jürgen

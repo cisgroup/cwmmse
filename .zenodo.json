@@ -1,0 +1,20 @@
+{
+  "title": "CWMMSE: Clustering-Weighted Multivariate Multiscale Sample Entropy",
+  "description": "Reproducible code for the paper 'Quantifying the complexity of trajectory ensembles with clustering-weighted multivariate multiscale sample entropy.' CWMMSE measures the complexity of an ensemble of trajectories produced by one system by combining within-trajectory multivariate multiscale sample entropy with between-trajectory clustering diversity. The repository reproduces every figure and result across eleven systems (chaos, turbulence, ocean drifters, tropical cyclones, maritime AIS, satellite orbits, ECG cohorts, seismic, variable stars, neurodegenerative gait, GNSS).",
+  "upload_type": "software",
+  "license": "MIT",
+  "version": "0.1.0",
+  "keywords": [
+    "sample entropy",
+    "multiscale entropy",
+    "complexity",
+    "trajectory ensembles",
+    "clustering",
+    "dynamical systems"
+  ],
+  "creators": [
+    { "name": "Tian, Chenxiao", "affiliation": "Princeton University", "orcid": "0000-0001-6468-8201" },
+    { "name": "Hackl, Jürgen", "affiliation": "Princeton University", "orcid": "0000-0002-8849-5751" }
+  ],
+  "notes": "This work has been supported by a grant from the Fund for Energy Research with Corporate Partners administered by the Andlinger Center for Energy and the Environment at Princeton University."
+}

@@ -5,6 +5,10 @@ complexity-permutation null whose mean equals the separable product H(C).meanS.
 """
 from __future__ import annotations
 
+import os as _os
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"):
+    _os.environ.setdefault(_v, "1")  # 1 BLAS thread/worker so N_WORKERS processes == N_WORKERS cores
+
 from pathlib import Path
 
 import matplotlib
@@ -30,7 +34,8 @@ IAAFT_CASES = [
     ("drifters", "gulf_stream", 50), ("drifters", "sargasso", 50),
     ("ecg", "NORM", 40), ("ecg", "MI", 40),
 ]
-K_SURR = 12
+K_SURR = 999      # surrogate ensembles per case; 999 gives a valid plus-one Monte-Carlo p down to 0.001
+N_WORKERS = 6     # parallel worker processes for the (slow) IAAFT scoring
 B_PERM = 3000
 
 
@@ -69,7 +74,26 @@ def ensemble_cw(arr, m, tau, r):
     return f["cwmmse"], f["mean_mmse"], ent
 
 
-def run_iaaft(rng):
+def _iaaft_chunk(arr, m, tau, r, seed_ints):
+    """Score a batch of IAAFT surrogates; each uses its own default_rng(seed) so the
+    surrogates are independent and reproducible regardless of run order or parallelism."""
+    out = []
+    for si in seed_ints:
+        rng = np.random.default_rng(int(si))
+        cw, mn, _ = ensemble_cw(surrogate_arr(arr, rng), m, tau, r)
+        out.append((cw, mn))
+    return out
+
+
+def run_iaaft(rng=None):
+    """IAAFT surrogate null: K_SURR independent, per-surrogate-seeded surrogates scored in
+    parallel over N_WORKERS cores. The p-value is the plus-one Monte-Carlo rank p, valid for
+    K_SURR surrogates. (rng is unused; kept for call-site compatibility.)"""
+    from concurrent.futures import ProcessPoolExecutor
+    import multiprocessing as mp
+    ctx = mp.get_context("fork")
+    surr_seeds = np.random.SeedSequence(20260715).generate_state(K_SURR).tolist()
+    chunks = [c.tolist() for c in np.array_split(np.array(surr_seeds), N_WORKERS)]
     rows = []
     for sysname, group, nsub in IAAFT_CASES:
         spec = S.SYSTEM_SPECS[sysname]
@@ -78,17 +102,20 @@ def run_iaaft(rng):
         if group not in groups:
             continue
         arr = groups[group]
+        sub_rng = np.random.default_rng(0)  # deterministic, per-case subsample selection
         if arr.shape[0] > nsub:
-            arr = arr[rng.choice(arr.shape[0], nsub, replace=False)]
+            arr = arr[sub_rng.choice(arr.shape[0], nsub, replace=False)]
         real_cw, real_mean, real_ent = ensemble_cw(arr, m, tau, r)
-        surr_cw, surr_mean = [], []
-        for _ in range(K_SURR):
-            sa = surrogate_arr(arr, rng)
-            cw, mn, _ = ensemble_cw(sa, m, tau, r)
-            surr_cw.append(cw); surr_mean.append(mn)
-        surr_cw = np.array(surr_cw)
+        pairs = []
+        with ProcessPoolExecutor(max_workers=N_WORKERS, mp_context=ctx) as ex:
+            futs = [ex.submit(_iaaft_chunk, arr, m, tau, r, ch) for ch in chunks]
+            for fut in futs:
+                pairs.extend(fut.result())
+        surr_cw = np.array([pr[0] for pr in pairs])
+        surr_mean = [pr[1] for pr in pairs]
         z = (real_cw - surr_cw.mean()) / (surr_cw.std() + 1e-12)
-        p = float((np.abs(surr_cw - surr_cw.mean()) >= abs(real_cw - surr_cw.mean())).mean())
+        n_extreme = int(np.sum(np.abs(surr_cw - surr_cw.mean()) >= abs(real_cw - surr_cw.mean())))
+        p = (1 + n_extreme) / (K_SURR + 1)   # plus-one Monte-Carlo rank p
         rows.append({
             "label": f"{sysname}:{group}", "system": sysname, "group": group, "n": arr.shape[0],
             "cwmmse_real": round(real_cw, 4), "cwmmse_surr_mean": round(float(surr_cw.mean()), 4),
@@ -98,9 +125,8 @@ def run_iaaft(rng):
             "z": round(float(z), 2), "p_two_sided": round(p, 4),
         })
         print(f"  IAAFT {sysname}:{group:<16} real={real_cw:.3f} surr={surr_cw.mean():.3f}"
-              f"[{np.percentile(surr_cw,2.5):.2f},{np.percentile(surr_cw,97.5):.2f}] z={z:.1f} p={p:.3f}")
-        for r_ in rows[-1:]:
-            io.append_row(RESULTS / "surrogate_iaaft.csv", r_, key="label")
+              f"[{np.percentile(surr_cw,2.5):.2f},{np.percentile(surr_cw,97.5):.2f}] z={z:.1f} p={p:.4f}", flush=True)
+        io.append_row(RESULTS / "surrogate_iaaft.csv", rows[-1], key="label")
     return rows
 
 
@@ -198,11 +224,10 @@ def figure_only():
 
 def main():
     RESULTS.mkdir(exist_ok=True); IMG.mkdir(exist_ok=True)
-    rng = np.random.default_rng(0)
     print("IAAFT surrogate ensembles:")
-    iaaft_rows = run_iaaft(rng)
+    iaaft_rows = run_iaaft()
     print("Complexity-permutation nulls:")
-    coupling_rows = run_coupling(rng)
+    coupling_rows = run_coupling(np.random.default_rng(0))  # own seed; independent of run_iaaft
     figure(iaaft_rows, coupling_rows)
     print("Wrote surrogate_iaaft.csv, surrogate_coupling.csv, surrogate_tests.png")
 

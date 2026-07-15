@@ -1,33 +1,33 @@
 label,system,group,cwmmse_real,null_mean,null_lo,null_hi,coupling,p_two_sided
-ais:cargo/tanker,ais,cargo/tanker,0.2399,0.26,0.2206,0.3106,-0.0201,0.403
-ais:fishing/towing,ais,fishing/towing,0.6097,0.6122,0.5773,0.6494,-0.0025,0.8917
-ais:passenger,ais,passenger,0.6204,0.586,0.5601,0.6144,0.0343,0.0137
+ais:cargo/tanker,ais,cargo/tanker,0.2399,0.2598,0.2212,0.3119,-0.0199,0.4037
+ais:fishing/towing,ais,fishing/towing,0.6097,0.612,0.5769,0.6482,-0.0023,0.902
+ais:passenger,ais,passenger,0.6204,0.5869,0.5591,0.6165,0.0334,0.021
 chaos:Lorenz fixed point,chaos,Lorenz fixed point,0.0,0.0,0.0,0.0,0.0,1.0
 chaos:Lorenz transition,chaos,Lorenz transition,0.0,0.0,0.0,0.0,0.0,1.0
 chaos:Lorenz chaotic,chaos,Lorenz chaotic,0.9496,0.9496,0.9496,0.9496,0.0,1.0
-chaos:Lorenz periodic,chaos,Lorenz periodic,0.5654,0.5654,0.5654,0.5654,-0.0,0.6107
-chaos:Rossler periodic,chaos,Rossler periodic,0.0278,0.0278,0.0278,0.0278,0.0,0.1313
+chaos:Lorenz periodic,chaos,Lorenz periodic,0.5654,0.5654,0.5654,0.5654,-0.0,0.5893
+chaos:Rossler periodic,chaos,Rossler periodic,0.0278,0.0278,0.0278,0.0278,0.0,0.1443
 chaos:Rossler quasi-periodic,chaos,Rossler quasi-periodic,0.0444,0.0408,0.0397,0.0419,0.0036,0.0
-chaos:Rossler chaotic,chaos,Rossler chaotic,0.1205,0.1204,0.1203,0.1205,0.0001,0.3553
-cyclones:NA,cyclones,NA,1.3479,1.4579,1.4246,1.4896,-0.11,0.0
-cyclones:EP,cyclones,EP,2.0867,2.2322,2.2024,2.2609,-0.1456,0.0
-cyclones:WP,cyclones,WP,0.7896,0.8472,0.8305,0.8644,-0.0576,0.0
-drifters:gulf_stream,drifters,gulf_stream,2.0786,2.0965,2.0126,2.1822,-0.018,0.6827
-drifters:sargasso,drifters,sargasso,2.8642,2.7684,2.7166,2.8232,0.0958,0.0007
-ecg:NORM,ecg,NORM,3.0769,3.078,3.054,3.0978,-0.0011,0.924
-ecg:MI,ecg,MI,1.5132,1.7104,1.5565,1.8704,-0.1971,0.0153
+chaos:Rossler chaotic,chaos,Rossler chaotic,0.1205,0.1204,0.1203,0.1205,0.0001,0.329
+cyclones:NA,cyclones,NA,1.3479,1.4572,1.4255,1.4905,-0.1093,0.0
+cyclones:EP,cyclones,EP,2.0867,2.232,2.2027,2.2639,-0.1453,0.0
+cyclones:WP,cyclones,WP,0.7896,0.847,0.8298,0.864,-0.0574,0.0
+drifters:gulf_stream,drifters,gulf_stream,2.0786,2.0953,2.0092,2.187,-0.0168,0.7113
+drifters:sargasso,drifters,sargasso,2.8642,2.768,2.715,2.8228,0.0962,0.0007
+ecg:NORM,ecg,NORM,3.0769,3.0784,3.0545,3.0985,-0.0015,0.896
+ecg:MI,ecg,MI,1.5132,1.7087,1.5518,1.8689,-0.1954,0.014
+gaitndd:control,gaitndd,control,0.1539,0.1538,0.1527,0.1551,0.0001,0.8857
+gaitndd:ALS,gaitndd,ALS,0.2219,0.2166,0.2092,0.2251,0.0053,0.1907
+gaitndd:Huntington,gaitndd,Huntington,0.2212,0.218,0.2164,0.2197,0.0032,0.0003
+gaitndd:Parkinson,gaitndd,Parkinson,0.1806,0.1807,0.1789,0.1826,-0.0001,0.9407
+gnss:plate interior,gnss,plate interior,0.0602,0.0628,0.0441,0.0956,-0.0026,0.8617
+gnss:plate boundary,gnss,plate boundary,0.4165,0.5042,0.425,0.5883,-0.0877,0.036
 orbits:Starlink,orbits,Starlink,0.0,0.0,0.0,0.0,0.0,1.0
-orbits:Fengyun-1C debris,orbits,Fengyun-1C debris,0.021,0.0212,0.0209,0.0216,-0.0002,0.137
-orbits:Cosmos-2251 debris,orbits,Cosmos-2251 debris,0.0047,0.0046,0.0045,0.0048,0.0001,0.473
+orbits:Fengyun-1C debris,orbits,Fengyun-1C debris,0.021,0.0212,0.0209,0.0216,-0.0002,0.1367
+orbits:Cosmos-2251 debris,orbits,Cosmos-2251 debris,0.0047,0.0046,0.0045,0.0048,0.0001,0.4717
 seismic:before (noise),seismic,before (noise),0.3411,0.3411,0.3411,0.3411,0.0,1.0
-seismic:during (waves),seismic,during (waves),0.0336,0.0564,0.0435,0.0694,-0.0227,0.0
+seismic:during (waves),seismic,during (waves),0.0336,0.0563,0.0433,0.0692,-0.0226,0.0
 seismic:after (coda),seismic,after (coda),0.0452,0.0481,0.0468,0.0494,-0.0029,0.0
-gaitndd:control,gaitndd,control,0.1539,0.1538,0.1527,0.1551,0.0001,0.907
-gaitndd:ALS,gaitndd,ALS,0.2219,0.2165,0.2091,0.2247,0.0054,0.1807
-gaitndd:Huntington,gaitndd,Huntington,0.2212,0.218,0.2164,0.2196,0.0032,0.0007
-gaitndd:Parkinson,gaitndd,Parkinson,0.1806,0.1806,0.1789,0.1826,-0.0,0.964
-gnss:plate interior,gnss,plate interior,0.0602,0.0621,0.044,0.0946,-0.0019,0.902
-gnss:plate boundary,gnss,plate boundary,0.4165,0.5048,0.4277,0.5909,-0.0884,0.0317
 starlight:Cepheid,starlight,Cepheid,0.048,0.0471,0.0468,0.0475,0.0009,0.0
-starlight:Eclipsing binary,starlight,Eclipsing binary,0.0805,0.0781,0.0774,0.0788,0.0024,0.0
-starlight:RR Lyrae,starlight,RR Lyrae,0.0687,0.0683,0.0678,0.0687,0.0004,0.0477
+starlight:Eclipsing binary,starlight,Eclipsing binary,0.0805,0.078,0.0774,0.0788,0.0024,0.0
+starlight:RR Lyrae,starlight,RR Lyrae,0.0687,0.0683,0.0679,0.0687,0.0004,0.0533

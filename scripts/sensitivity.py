@@ -1,5 +1,6 @@
-"""Sensitivity of the CWMMSE contrasts to the linkage rule and the sample-entropy
-parameters (tolerance r, embedding m), using cached distance matrices and segments.
+"""Sensitivity of the CWMMSE contrasts to the linkage rule, the clustering resolution
+and the sample-entropy parameters (tolerance r, embedding m), using cached distance
+matrices and segments.
 """
 from __future__ import annotations
 
@@ -40,6 +41,43 @@ def linkage_robustness():
             print(f"  {sysname:<9} {method:<9} a={ca:.3f} b={cb:.3f} holds={ca > cb}")
 
 
+RESOLUTIONS = tuple(round(0.15 + 0.05 * i, 2) for i in range(10))  # 0.15, 0.20, ..., 0.60
+
+
+def cwmmse_and_k(ent, dist, method, frac):
+    """CWMMSE and the number of clusters k at the relative resolution ``frac``.
+
+    The cut height is ``frac`` times the largest pairwise distance of the ensemble, so
+    k is an outcome of the resolution, the linkage rule and the data, never an input.
+    """
+    lab = cluster_distance_matrix(dist, frac * dist.max(), method=method) if dist.max() > 0 \
+        else np.ones(len(ent), dtype=int)
+    return ensemble_functionals(ent, lab)["cwmmse"], int(np.unique(lab).size)
+
+
+def resolution_robustness():
+    """Featured contrasts across the clustering resolution and the linkage rule.
+
+    Writes CWMMSE and the resulting cluster count k of both groups of each contrast for
+    ten resolutions and three linkage rules to ``results/sensitivity_resolution.csv``.
+    Deterministic: it reads the cached entropies and raw distance matrices only.
+    """
+    print("\nResolution x linkage robustness (CWMMSE (k); contrast a>b):")
+    for sysname, a, b in CONTRASTS:
+        z = np.load(CACHE / f"{sysname}.npz", allow_pickle=True)
+        for method in ("ward", "average", "complete"):
+            for frac in RESOLUTIONS:
+                ca, ka = cwmmse_and_k(z[f"{a}__entropies"], z[f"{a}__dist_raw"], method, frac)
+                cb, kb = cwmmse_and_k(z[f"{b}__entropies"], z[f"{b}__dist_raw"], method, frac)
+                io.append_row(RES / "sensitivity_resolution.csv", {
+                    "label": f"{sysname}:{method}:{frac:.2f}", "system": sysname,
+                    "linkage": method, "resolution": frac,
+                    "cwmmse_a": round(ca, 4), "k_a": ka,
+                    "cwmmse_b": round(cb, 4), "k_b": kb, "holds": bool(ca > cb)}, key="label")
+                print(f"  {sysname:<9} {method:<9} {frac:.2f} a={ca:.3f} ({ka}) "
+                      f"b={cb:.3f} ({kb}) holds={ca > cb}")
+
+
 def rm_robustness():
     print("\nr,m robustness on ECG and drifters (CWMMSE contrast a>b):")
     cfgs = {
@@ -65,8 +103,9 @@ def rm_robustness():
 def main():
     RES.mkdir(exist_ok=True)
     linkage_robustness()
+    resolution_robustness()
     rm_robustness()
-    print("\nWrote sensitivity_linkage.csv, sensitivity_rm.csv")
+    print("\nWrote sensitivity_linkage.csv, sensitivity_resolution.csv, sensitivity_rm.csv")
 
 
 if __name__ == "__main__":
